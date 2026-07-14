@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="eyebrow"><span class="wedge"></span><span class="i18n" data-en="Task Manager" data-ar="إدارة المهام">Task Manager</span></div>
+<h1 class="i18n" data-en="{{ title }}" data-ar="{% if title == 'New task' %}مهمة جديدة{% else %}تعديل المهمة{% endif %}">{{ title }}</h1>
+
+<form method="post" class="form form-card">
+  {% csrf_token %}
+
+  <div class="field">
+    <label for="{{ form.title.id_for_label }}" class="i18n" data-en="Title" data-ar="العنوان">Title</label>
+    <input type="text" name="title" id="{{ form.title.id_for_label }}"
+           value="{{ form.title.value|default_if_none:'' }}"
+           class="i18n-placeholder" data-en-placeholder="e.g. Finish client proposal" data-ar-placeholder="مثال: إنهاء عرض العميل"
+           placeholder="e.g. Finish client proposal">
+    {% for error in form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.description.id_for_label }}" class="i18n" data-en="Description" data-ar="الوصف">Description</label>
+    <textarea name="description" id="{{ form.description.id_for_label }}" rows="3"
+              class="i18n-placeholder" data-en-placeholder="Optional details..." data-ar-placeholder="تفاصيل إضافية (اختياري)..."
+              placeholder="Optional details...">{{ form.description.value|default_if_none:'' }}</textarea>
+    {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.due_date.id_for_label }}" class="i18n" data-en="Due date" data-ar="تاريخ الاستحقاق">Due date</label>
+    <input type="date" name="due_date" id="{{ form.due_date.id_for_label }}" value="{{ form.due_date.value|default_if_none:'' }}">
+    {% for error in form.due_date.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.priority.id_for_label }}" class="i18n" data-en="Priority" data-ar="الأولوية">Priority</label>
+    <select name="priority" id="{{ form.priority.id_for_label }}">
+      <option value="low" class="i18n-option" data-en="Low" data-ar="منخفض" {% if form.priority.value == 'low' %}selected{% endif %}>Low</option>
+      <option value="medium" class="i18n-option" data-en="Medium" data-ar="متوسط" {% if form.priority.value == 'medium' or not form.priority.value %}selected{% endif %}>Medium</option>
+      <option value="high" class="i18n-option" data-en="High" data-ar="عالٍ" {% if form.priority.value == 'high' %}selected{% endif %}>High</option>
+    </select>
+    {% for error in form.priority.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+
+  <div class="form-actions">
+    <a href="{% url 'task_list' %}" class="btn btn-ghost i18n" data-en="Cancel" data-ar="إلغاء">Cancel</a>
+    <button type="submit" class="btn btn-primary i18n" data-en="Save task" data-ar="حفظ المهمة">Save task</button>
+  </div>
+</form>
+{% endblock %}

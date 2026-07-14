@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Delete task{% endblock %}
+
+{% block content %}
+<div class="eyebrow"><span class="wedge"></span><span class="i18n" data-en="Task Manager" data-ar="إدارة المهام">Task Manager</span></div>
+<h1 class="i18n" data-en="Delete this task?" data-ar="حذف هذه المهمة؟">Delete this task?</h1>
+
+<div class="confirm-box">
+  <p>
+    <span class="i18n" data-en="Are you sure you want to delete" data-ar="هل أنتِ متأكدة إنك تبين تحذفين">Are you sure you want to delete</span>
+    "<strong>{{ task.title }}</strong>"?
+    <span class="i18n" data-en="This can't be undone." data-ar="هذا الإجراء ما يمكن التراجع عنه.">This can't be undone.</span>
+  </p>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <a href="{% url 'task_list' %}" class="btn btn-ghost i18n" data-en="Cancel" data-ar="إلغاء">Cancel</a>
+    <button type="submit" class="btn btn-danger i18n" data-en="Delete task" data-ar="حذف المهمة">Delete task</button>
+  </form>
+</div>
+{% endblock %}

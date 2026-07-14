@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Task Manager{% endblock %} — Zahraa Ahmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="{% url 'task_list' %}" class="nav-logo">tasks<span>.</span>zahraa.dev</a>
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+      <span class="nav-user">{{ user.username }}</span>
+      <form action="{% url 'logout' %}" method="post" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost i18n" data-en="Log out" data-ar="تسجيل الخروج">Log out</button>
+      </form>
+      {% endif %}
+      <button id="langToggle" type="button">عربي</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="message">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap i18n" data-en="Built by Zahraa Ahmed · Django Task Manager (portfolio project)" data-ar="بناء زهراء أحمد · تطبيق إدارة مهام Django (مشروع بورتفوليو)">Built by Zahraa Ahmed · Django Task Manager (portfolio project)</div>
+</footer>
+
+<script>
+  function applyLang(lang){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    document.querySelectorAll('.i18n').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if(val !== null){ el.textContent = val; }
+    });
+    document.querySelectorAll('.i18n-html').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if(val !== null){ el.innerHTML = val; }
+    });
+    document.querySelectorAll('.i18n-placeholder').forEach(function(el){
+      var val = el.getAttribute('data-' + lang + '-placeholder');
+      if(val !== null){ el.setAttribute('placeholder', val); }
+    });
+    document.querySelectorAll('.i18n-option').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if(val !== null){ el.textContent = val; }
+    });
+
+    var btn = document.getElementById('langToggle');
+    btn.textContent = (lang === 'ar') ? 'EN' : 'عربي';
+    window.__currentLang = lang;
+    try{ localStorage.setItem('taskmanager_lang', lang); }catch(e){}
+  }
+
+  document.getElementById('langToggle').addEventListener('click', function(){
+    var next = (window.__currentLang === 'ar') ? 'en' : 'ar';
+    applyLang(next);
+  });
+
+  var savedLang = 'en';
+  try{ savedLang = localStorage.getItem('taskmanager_lang') || 'en'; }catch(e){}
+  window.__currentLang = savedLang;
+  applyLang(savedLang);
+</script>
+</body>
+</html>

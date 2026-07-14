@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+  <div class="eyebrow"><span class="wedge"></span><span class="i18n" data-en="Get started" data-ar="ابدئي الآن">Get started</span></div>
+  <h1 class="i18n" data-en="Create your account" data-ar="أنشئي حسابك">Create your account</h1>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}" class="i18n" data-en="Username" data-ar="اسم المستخدم">Username</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field">
+      <label for="{{ form.email.id_for_label }}" class="i18n" data-en="Email (optional)" data-ar="الإيميل (اختياري)">Email (optional)</label>
+      {{ form.email }}
+      {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field">
+      <label for="{{ form.password1.id_for_label }}" class="i18n" data-en="Password" data-ar="كلمة المرور">Password</label>
+      {{ form.password1 }}
+      {% for error in form.password1.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field">
+      <label for="{{ form.password2.id_for_label }}" class="i18n" data-en="Confirm password" data-ar="تأكيد كلمة المرور">Confirm password</label>
+      {{ form.password2 }}
+      {% for error in form.password2.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary btn-block i18n" data-en="Sign up" data-ar="إنشاء حساب">Sign up</button>
+  </form>
+
+  <p class="auth-switch">
+    <span class="i18n" data-en="Already have an account?" data-ar="عندك حساب أصلاً؟">Already have an account?</span>
+    <a href="{% url 'login' %}" class="i18n" data-en="Log in" data-ar="تسجيل الدخول">Log in</a>
+  </p>
+</div>
+{% endblock %}

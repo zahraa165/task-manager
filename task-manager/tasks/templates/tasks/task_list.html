@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}My tasks{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow"><span class="wedge"></span><span class="i18n" data-en="Task Manager" data-ar="إدارة المهام">Task Manager</span></div>
+    <h1 class="i18n" data-en="My tasks" data-ar="مهامي">My tasks</h1>
+  </div>
+  <a href="{% url 'task_create' %}" class="btn btn-primary i18n" data-en="+ New task" data-ar="+ مهمة جديدة">+ New task</a>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-num">{{ total_count }}</span><span class="stat-label i18n" data-en="Total" data-ar="الكل">Total</span></div>
+  <div class="stat"><span class="stat-num">{{ active_count }}</span><span class="stat-label i18n" data-en="Active" data-ar="نشطة">Active</span></div>
+  <div class="stat"><span class="stat-num">{{ completed_count }}</span><span class="stat-label i18n" data-en="Done" data-ar="منجزة">Done</span></div>
+</div>
+
+<div class="filter-row">
+  <a href="?status=all" class="filter-tab i18n {% if status == 'all' %}active{% endif %}" data-en="All" data-ar="الكل">All</a>
+  <a href="?status=active" class="filter-tab i18n {% if status == 'active' %}active{% endif %}" data-en="Active" data-ar="نشطة">Active</a>
+  <a href="?status=completed" class="filter-tab i18n {% if status == 'completed' %}active{% endif %}" data-en="Completed" data-ar="منجزة">Completed</a>
+</div>
+
+{% if tasks %}
+<div class="task-list">
+  {% for task in tasks %}
+  <div class="task-card priority-{{ task.priority }} {% if task.completed %}is-done{% endif %}">
+    <form action="{% url 'task_toggle' task.pk %}" method="post" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="checkbox {% if task.completed %}checked{% endif %}" aria-label="Toggle complete"></button>
+    </form>
+    <div class="task-body">
+      <div class="task-title">{{ task.title }}</div>
+      {% if task.description %}<div class="task-desc">{{ task.description }}</div>{% endif %}
+      <div class="task-meta">
+        {% if task.priority == 'high' %}
+          <span class="tag tag-high i18n" data-en="High" data-ar="عالٍ">High</span>
+        {% elif task.priority == 'medium' %}
+          <span class="tag tag-medium i18n" data-en="Medium" data-ar="متوسط">Medium</span>
+        {% else %}
+          <span class="tag i18n" data-en="Low" data-ar="منخفض">Low</span>
+        {% endif %}
+        {% if task.due_date %}
+          <span class="tag"><span class="i18n" data-en="Due" data-ar="الاستحقاق">Due</span> {{ task.due_date }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="task-actions">
+      <a href="{% url 'task_update' task.pk %}" class="btn btn-ghost btn-sm i18n" data-en="Edit" data-ar="تعديل">Edit</a>
+      <a href="{% url 'task_delete' task.pk %}" class="btn btn-ghost btn-sm btn-danger i18n" data-en="Delete" data-ar="حذف">Delete</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <p class="i18n" data-en="No tasks here yet." data-ar="ما فيه مهام هنا بعد.">No tasks here yet.</p>
+  <a href="{% url 'task_create' %}" class="btn btn-primary i18n" data-en="Add your first task" data-ar="أضيفي أول مهمة لك">Add your first task</a>
+</div>
+{% endif %}
+{% endblock %}
